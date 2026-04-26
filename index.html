@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Химия ЕГЭ — Тренажёр реакций</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="header">
+    <div class="header-left">
+      <span class="logo">⚗</span>
+      <div>
+        <h1>Органическая химия</h1>
+        <p class="subtitle">Тренажёр реакций для ЕГЭ</p>
+      </div>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-chip">
+        <span class="stat-num" id="stat-learned">0</span>
+        <span class="stat-label">выучено</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-num" id="stat-weak">0</span>
+        <span class="stat-label">слабо</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-num" id="stat-total">0</span>
+        <span class="stat-label">всего</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-num" id="study-timer">00:00:00</span>
+        <span class="stat-label">учусь</span>
+      </div>
+      <button class="reset-btn" id="reset-btn" title="Сбросить прогресс">↺</button>
+    </div>
+  </header>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar" id="progress-bar"></div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Меню колод">
+      <div class="sidebar-title">Колоды</div>
+      <button class="sidebar-add-btn hidden" id="add-reaction-btn" type="button" title="Добавить новую реакцию в эту тему">+ Добавить реакцию</button>
+      <div class="sidebar-buttons" id="sidebar-buttons"></div>
+    </aside>
+
+    <main class="main">
+
+    <div class="card" id="card">
+
+      <div class="card-meta">
+        <span class="tag" id="card-group">Алканы</span>
+        <div class="card-meta-right">
+          <button class="meta-action-btn" id="favorite-btn" type="button" title="Добавить в избранное">△</button>
+          <button class="meta-action-btn danger" id="delete-btn" type="button" title="Удалить реакцию">✕</button>
+          <button class="steps-btn" id="steps-btn" type="button" title="Показать список реакций колоды">?</button>
+          <span class="reaction-num" id="card-num">1 / 40</span>
+        </div>
+      </div>
+
+      <div class="reaction-name" id="reaction-name">Галогенирование</div>
+
+      <div class="equation-zone">
+        <div class="equation-display" id="equation-display">
+          <!-- reagents shown here -->
+        </div>
+        <div class="arrow-zone">
+          <div class="catalyst-above" id="catalyst-label"></div>
+          <div class="arrow">→</div>
+          <div class="condition-below" id="condition-label"></div>
+        </div>
+        <div class="products-zone" id="products-zone">
+          <!-- products or ? shown here -->
+        </div>
+      </div>
+
+      <div class="answer-section" id="answer-section">
+        <p class="answer-hint">Запишите продукты реакции и укажите катализатор (если нужен):</p>
+        <textarea id="user-answer" class="answer-input" placeholder="Например: CH₃–CH₃ + HCl" rows="3"></textarea>
+        <button class="btn btn-show" id="show-btn">Показать решение</button>
+      </div>
+
+      <div class="solution-section hidden" id="solution-section">
+
+        <div class="solution-block">
+          <div class="solution-label">Полное уравнение:</div>
+          <div class="full-equation" id="full-equation"></div>
+        </div>
+
+        <div class="details-grid">
+          <div class="detail-box">
+            <div class="detail-title">Реагенты</div>
+            <div class="detail-val" id="detail-reagents"></div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-title">Продукты</div>
+            <div class="detail-val" id="detail-products"></div>
+          </div>
+          <div class="detail-box" id="detail-catalyst-box">
+            <div class="detail-title">Условия / катализатор</div>
+            <div class="detail-val" id="detail-catalyst"></div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-title">Тип реакции</div>
+            <div class="detail-val" id="detail-type"></div>
+          </div>
+        </div>
+
+        <div class="note-box" id="note-box" style="display:none">
+          <span class="note-icon">💡</span>
+          <span id="note-text"></span>
+        </div>
+
+        <div class="know-section">
+          <p class="know-label">Как хорошо вы знаете эту реакцию?</p>
+          <div class="know-btns">
+            <button class="btn btn-no" id="btn-no">Не знаю</button>
+            <button class="btn btn-weak" id="btn-weak">Плохо знаю</button>
+            <button class="btn btn-good" id="btn-good">Отлично знаю</button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="done-card hidden" id="done-card">
+      <div class="done-icon">🎉</div>
+      <h2 id="done-title">Все реакции выучены!</h2>
+      <p id="done-text">Вы прошли весь текущий набор. Отличная работа!</p>
+      <button class="btn btn-show" id="restart-btn">Начать заново</button>
+    </div>
+
+    </main>
+  </div>
+
+</div>
+
+<div class="modal hidden" id="steps-modal" role="dialog" aria-modal="true" aria-labelledby="steps-title">
+  <div class="modal-backdrop" id="steps-backdrop"></div>
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title" id="steps-title">Цепочка</div>
+      <button class="modal-close" id="steps-close" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <ol class="modal-list" id="steps-list"></ol>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
